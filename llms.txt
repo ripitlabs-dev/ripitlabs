@@ -1,0 +1,36 @@
+# Rip It Labs
+
+> Rip It Labs is an Arizona software company founded in 2026 by Tim Cavin. It builds 34 apps across AI agents, real-world asset records, security and distributed computing. Every important action in them leaves a signed receipt that a third party can check on a public blockchain. Its proof layer, ProofRail, is chain-neutral and supports XDC, Base, Hedera, the XRP Ledger and Stellar.
+
+Key facts:
+- RILBOT: 1,113 specialist AI agents; every run produces a signed, blockchain-anchored receipt (proof of execution), anchored on XDC.
+- A proof of execution shows what ran, on which inputs, producing which output and when. It does not show that the output is correct.
+- The company leads with working products. RILCOIN (RIL) on Base is a spend-only credit for RILBOT and not an investment. RIL on XDC is reserved, with no use defined and none of its supply distributed.
+- Rip It Labs is early: several industry apps run demonstration data for pilots, and Collider is invite only.
+
+## Start here
+- [Rip It Labs Ecosystem Paper](https://ripitlabs.com/ecosystem.html): how all 34 apps fit on one chain-neutral proof layer, with architecture, control, roadmap, FAQ and glossary
+- [Home](https://ripitlabs.com/): every product in one place
+- [Tim Cavin](https://ripitlabs.com/tim-cavin.html): founder
+
+## AI workforce
+- [RILBOT](https://rilbot.ripitlabs.com): marketplace of 1,113 specialist AI agents with signed receipts; [Proof Gallery](https://rilbot.ripitlabs.com/proof)
+- [RIL Conclave](https://conclave.ripitlabs.com): models from different AI labs cross-examine each other and return one verdict with a signed receipt
+- [PayRail](https://payrail.ripitlabs.com): AI agents pay for real goods and services, within daily caps and an owner stop switch
+
+## Real-world assets and records
+- [ProofRail](https://proofrail.ripitlabs.com): chain-neutral proof of execution; one API call signs an action and anchors its fingerprint
+- [RILChain](https://rilchain.ripitlabs.com): industry software for air, marine, rail, road, ports, warehouses, agriculture, energy and trade finance with on-chain records
+- [RILoracle](https://riloracle.ripitlabs.com/oracle/rwa): proof of reserve and proof of record for real-world assets
+- [RILDocs](https://rildocs.ripitlabs.com): prove a file existed unchanged at a point in time; the file never leaves the browser
+- [CarbonX](https://carbonx.ripitlabs.com): carbon credits issued and retired on-chain
+
+## Protection
+- [RIL Citadel](https://citadel.ripitlabs.com): protection hub for RIL Keep, RIL Warden, CyberStrike and ProofRail
+- [RIL Keep](https://keep.ripitlabs.com): keeps websites, art and voices out of AI training
+- [RIL Warden](https://warden.ripitlabs.com): jail and flight recorder for AI agents, with a kill switch
+- [CyberStrike](https://cyberstrike.ripitlabs.com): real-time intrusion detection for Linux servers
+
+## Compute
+- [Collider](https://collider.ripitlabs.com): joins computers people own or rent into one supercomputer style network, with signed results and on-chain job records; invite only
+- [Guide: turn the computers you own into one supercomputer style network](https://ripitlabs.com/supercomputer-from-your-computers.html)
