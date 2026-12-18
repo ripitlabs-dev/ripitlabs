@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rip It Labs Ecosystem Paper: proof over promises</title>
+<meta name="description" content="How the Rip It Labs ecosystem works: 34 apps for AI agents, real-world assets, protection and distributed computing, all built on one chain-neutral proof layer.">
+<link rel="canonical" href="https://ripitlabs.com/ecosystem.html">
+<meta name="author" content="Tim Cavin">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ripitlabs.com/ecosystem.html">
+<meta property="og:title" content="Rip It Labs Ecosystem Paper: proof over promises">
+<meta property="og:description" content="34 apps on one chain-neutral proof layer: AI that signs its work, real-world assets on-chain, protection for everyday people and distributed computing.">
+<meta property="og:image" content="https://ripitlabs.com/ecosystem-architecture.png">
+<meta property="og:site_name" content="Rip It Labs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rip It Labs Ecosystem Paper: proof over promises">
+<meta name="twitter:description" content="34 apps on one chain-neutral proof layer.">
+<meta name="twitter:image" content="https://ripitlabs.com/ecosystem-architecture.png">
+<link rel="icon" href="/logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"TechArticle","@id":"https://ripitlabs.com/ecosystem.html#article","headline":"Rip It Labs Ecosystem Paper","description":"How the Rip It Labs ecosystem works: 34 apps for AI agents, real-world assets, protection and distributed computing, all built on one chain-neutral proof layer.","image":"https://ripitlabs.com/ecosystem-architecture.png","datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@id":"https://ripitlabs.com/#tim"},"publisher":{"@id":"https://ripitlabs.com/#org"},"mainEntityOfPage":"https://ripitlabs.com/ecosystem.html"},
+{"@type":"Person","@id":"https://ripitlabs.com/#tim","name":"Tim Cavin","jobTitle":"Founder & CEO","worksFor":{"@id":"https://ripitlabs.com/#org"},"url":"https://ripitlabs.com/tim-cavin.html"},
+{"@type":"Organization","@id":"https://ripitlabs.com/#org","name":"Rip It Labs","url":"https://ripitlabs.com","logo":"https://ripitlabs.com/logo.png"},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rip It Labs","item":"https://ripitlabs.com/"},{"@type":"ListItem","position":2,"name":"Ecosystem Paper","item":"https://ripitlabs.com/ecosystem.html"}]}
+]}</script>
+<style>
+:root{--bg:#fbfaf7;--line:#dcd8cc;--fg:#16181c;--mut:#5a616b;--acc:#8a5a00;--box:#f3f1ea}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0b0d11;--line:#262e3a;--fg:#e9edf3;--mut:#9aa5b5;--acc:#f5b942;--box:#11151c}}
+:root[data-theme="dark"]{--bg:#0b0d11;--line:#262e3a;--fg:#e9edf3;--mut:#9aa5b5;--acc:#f5b942;--box:#11151c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 Georgia,"Iowan Old Style","Times New Roman",serif}
+main{max-width:840px;margin:0 auto;padding:28px 16px 64px}
+a{color:var(--acc)}
+.crumb{font:14px system-ui,sans-serif;color:var(--mut)}
+h1{font-weight:400;font-size:clamp(30px,5vw,44px);line-height:1.15;margin:8px 0 6px}
+.sub{font:14px system-ui,sans-serif;color:var(--mut);margin:0 0 22px;border-bottom:1px solid var(--line);padding-bottom:12px}
+h2{font-weight:400;font-size:26px;border-bottom:1px solid var(--line);padding-bottom:4px;margin:38px 0 12px}
+h3{font:600 18px system-ui,sans-serif;margin:22px 0 6px}
+.abstract{background:var(--box);border:1px solid var(--line);border-left:4px solid var(--acc);padding:14px 18px}
+figure{margin:18px 0}
+figure img{display:block;width:100%;height:auto;border-radius:10px;background:#fff;border:1px solid var(--line)}
+figcaption{font:13px system-ui,sans-serif;color:var(--mut);margin-top:6px}
+ol li,ul li{margin-bottom:8px}
+.note{font:15px/1.6 system-ui,sans-serif;color:var(--mut);background:var(--box);border:1px solid var(--line);padding:12px 16px}
+footer{text-align:center;padding:22px 16px;font:13px system-ui,sans-serif;color:var(--mut);border-top:1px solid var(--line)}
+</style>
+<script src="https://rilbot.ripitlabs.com/ril-analytics.js" defer></script>
+</head>
+<body><main>
+<p class="crumb"><a href="/">Rip It Labs</a> &middot; Ecosystem Paper</p>
+<h1>Rip It Labs Ecosystem Paper</h1>
+<p class="sub">By <a href="/tim-cavin.html">Tim Cavin</a>, founder of Rip It Labs &middot; December 19, 2026</p>
+
+<h2>Abstract</h2>
+<div class="abstract">
+<p>Rip It Labs builds software in which every important action leaves proof that a third party can check. Its ecosystem of 34 apps spans AI agents that do business work, records for real-world assets and trade, protection for websites, servers, AI agents and people, and distributed computing. Underneath them sits one proof layer: actions are fingerprinted, signed and anchored on public blockchains, across several networks rather than one.</p>
+<p>This paper explains the problem the ecosystem addresses, the principles it is built on, its architecture, the proof layer, each product area, how actions are controlled and stopped, and where things stand today. It is not a token document and makes no offer of any kind.</p>
+</div>
+
+<h2>1. The problem: trust is the missing layer</h2>
+<p>Software increasingly acts on our behalf. AI agents write reports and send payments. Supply chains pass documents between companies that never meet. Records that matter, from bills of lading to tax returns to votes, live in systems their users cannot inspect.</p>
+<p>In each case the user is asked to trust the operator. When something goes wrong, there is rarely independent evidence of what happened: which input an AI received, whether a document was changed after it was signed, or which machine produced a result.</p>
+<p>Two trends make this worse. AI agents now take actions, not just give answers, so their mistakes cost money. And blockchains, which could provide neutral records, are fragmented: each major network competes to be the one everything runs on, so a business that records its evidence on one chain is betting on that chain's future.</p>
+<p>Rip It Labs' answer is to make proof a standard part of every product, and to keep that proof independent of any single network.</p>
+
+<h2>2. Design principles</h2>
+<p>Four principles shape every Rip It Labs product.</p>
+<ol>
+<li><b>Proof over promises.</b> An important action produces a receipt that someone outside the company can check: what happened, on which inputs, with which result, and when. A receipt proves what was done, not that it was right, and the products say so.</li>
+<li><b>Chain-neutral.</b> Proofs can be anchored on several public networks at once. No customer has to bet its records on one blockchain winning, and if one network has trouble the proof still stands on the others.</li>
+<li><b>Built in-house.</b> Every product was designed, built and deployed by the Rip It Labs team and runs on the company's own infrastructure. A product listed as live can be opened and used.</li>
+<li><b>Owners stay in control.</b> People who connect a computer, an AI agent or a wallet can limit or stop it. Actions that move money or affect the public are capped, need approval, or can be halted with one switch.</li>
+</ol>
+
+<h2>3. Architecture</h2>
+<figure><img src="/ecosystem-architecture.png" width="1344" height="572" alt="Diagram: four product areas (AI workforce, real-world assets, compute, and tools for people), protected by RIL Citadel, all recording through ProofRail, one chain-neutral proof layer."><figcaption>Every Rip It Labs product sits on one proof layer.</figcaption></figure>
+<p>The products fall into four areas. Each records its important actions through the same proof layer, and RIL Citadel protects the whole stack. A RILBOT agent run, a TruckChain waybill, a RILDocs file and a Collider job all end the same way: a receipt a third party can check on a public blockchain.</p>
+
+<h2>4. The proof layer</h2>
+<p><a href="https://proofrail.ripitlabs.com">ProofRail</a> is the shared service that turns an action into evidence. One API call signs the action and anchors its fingerprint on public blockchains, and returns a public receipt anyone can verify.</p>
+<p>A receipt has four parts:</p>
+<ol>
+<li><b>Fingerprints.</b> The action's inputs, outputs and details are reduced to cryptographic hashes. The underlying data stays private; only the hashes are recorded, and any later change to the data changes its hash.</li>
+<li><b>Signature.</b> The receipt is signed with an Ed25519 key whose public half is published, so anyone can confirm which system issued it.</li>
+<li><b>Anchor.</b> The receipt's fingerprint is written into a transaction on a public blockchain, which fixes when it existed. Many records can share one transaction through a Merkle tree, which keeps costs low.</li>
+<li><b>Verification.</b> A public page, or anyone's own tools, can re-check the hashes, the signature and the transaction without trusting Rip It Labs.</li>
+</ol>
+<p>ProofRail supports five public networks: XDC, Base, Hedera, the XRP Ledger and Stellar. Which networks a given record uses depends on the product. RILBOT's agent receipts, for example, are anchored on XDC.</p>
+<p>Some systems also keep a hash-chained log, in which each entry includes the fingerprint of the one before it, so a deleted or edited entry breaks the chain. A local log like this proves consistency, not independence, until its latest fingerprint is anchored on a public network; Rip It Labs keeps that distinction explicit.</p>
+
+<h2>5. The product areas</h2>
+<h3>5.1 AI workforce</h3>
+<ul>
+<li><a href="https://rilbot.ripitlabs.com">RILBOT</a>: a marketplace of 1,113 specialist AI agents in industry teams. Every run produces a signed, anchored receipt, listed in a public <a href="https://rilbot.ripitlabs.com/proof">Proof Gallery</a>. Agents that browse the web go through RIL Warden and cite sources.</li>
+<li><a href="https://conclave.ripitlabs.com">RIL Conclave</a>: models from different AI labs cross-examine each other and return one verdict, the errors found and a signed receipt.</li>
+<li>SINGULARITY: the engine behind RILBOT's top tier. It runs several specialist agents in parallel, records every job and decision in a hash-chained log anchored on XDC, and has a kill switch that persists through restarts.</li>
+<li><a href="https://payrail.ripitlabs.com">PayRail</a>: lets an AI agent pay for real goods and services with x402 and gasless USDC, within per-user and platform-wide daily caps and an owner stop switch.</li>
+</ul>
+<h3>5.2 Real-world assets and records</h3>
+<ul>
+<li><a href="https://rilchain.ripitlabs.com">RILChain</a>: industry ERPs for air, marine, rail, road, ports, warehouses, agriculture, energy and trade finance, with on-chain records. They support one paperless trade flow: a bill of lading on MarineChain backs a letter of credit on TradeFinanceChain, and InsuranceChain builds the proof-of-loss file if cargo is lost.</li>
+<li><a href="https://riloracle.ripitlabs.com/oracle/rwa">RILoracle</a>: proof of reserve and proof of record for real-world assets, plus signed market feeds through Chainlink-compatible proxies.</li>
+<li><a href="https://rildocs.ripitlabs.com">RILDocs</a>: proves a file existed, unchanged, at a point in time; the file is fingerprinted in the browser and never uploaded.</li>
+<li><a href="https://carbonx.ripitlabs.com">CarbonX</a>, <a href="https://votechain.ripitlabs.com">VoteChain</a>, <a href="https://taxchain.ripitlabs.com">TaxChain</a> and <a href="https://insurancechain.ripitlabs.com">InsuranceChain</a>: carbon credits retired on-chain, auditable ballots, signed tax returns and signed proof-of-loss bundles.</li>
+</ul>
+<h3>5.3 Protection</h3>
+<ul>
+<li><a href="https://citadel.ripitlabs.com">RIL Citadel</a> brings four products under one sign-in: <a href="https://keep.ripitlabs.com">RIL Keep</a> keeps websites, art and voices out of AI training; <a href="https://warden.ripitlabs.com">RIL Warden</a> confines and records AI agents; <a href="https://cyberstrike.ripitlabs.com">CyberStrike</a> detects intrusions on Linux servers; ProofRail provides the tamper-evident record.</li>
+<li>Behind it, Sentinel plants decoys, BadBot keeps a public registry of confirmed bad bots, and Watchtower gathers threat intelligence. Bans that Keep applies from BadBot are capped per day and never touch the company's own servers.</li>
+<li>For individuals: <a href="https://vanish.ripitlabs.com">Vanish</a> encrypted messaging, <a href="https://overwatch.ripitlabs.com">OVERWATCH</a> tracker detection on the phone, and <a href="https://rilweigh.ripitlabs.com">RILweigh</a> scale certification checks.</li>
+</ul>
+<h3>5.4 Compute</h3>
+<ul>
+<li><a href="https://collider.ripitlabs.com">Collider</a>: joins computers people own or rent into one supercomputer style network. Jobs are split into pieces, each machine signs its result, samples are re-run, and the job record is anchored on XDC. It suits work that splits into independent pieces; it is running with invited machines. See the <a href="/supercomputer-from-your-computers.html">guide</a>.</li>
+</ul>
+
+<h2>6. Control: approvals and stop switches</h2>
+<p>Proof shows what happened after the fact. Control decides what is allowed to happen at all. Across the ecosystem, actions are graded by their consequences:</p>
+<ul>
+<li><b>Routine actions</b> run on their own and leave a receipt.</li>
+<li><b>Actions that spend money or reach the public</b> are capped, need approval, or both. PayRail purchases are capped per user and per day across the platform; insurance payouts are held until the owner approves that exact policy and amount; content from SINGULARITY waits for approval before it goes out.</li>
+<li><b>Stop switches</b> exist where autonomous work runs: SINGULARITY's kill switch, PayRail's payment stop, Warden's agent kill switch and Keep's ban-feed switch. A stop takes effect immediately and does not wait on any outside service.</li>
+</ul>
+<p><b>RIL Nexus</b> is the next step: one approval and stop layer for the whole ecosystem, so that every consequential action across every product passes through the same rules, and a single hold can stop any part of it. Its reference design has been reproduced independently by an outside reviewer, with identical results, and is moving toward testing in an isolated environment. It is not connected to live services yet.</p>
+
+<h2>7. Where it stands</h2>
+<p>The products described here are live on Rip It Labs' own infrastructure, with real code and real on-chain records. The company is early. Several industry apps still run demonstration data for pilots, revenue is at an early stage, Collider is invite only, and TaxChain's IRS e-filing awaits federal approval.</p>
+
+<h2>8. Roadmap</h2>
+<figure><img src="/ecosystem-roadmap.png" width="1344" height="664" alt="Roadmap in three phases. Live now: 34 apps, RILBOT receipts on XDC, ProofRail on 5 networks, RIL Citadel, stop switches and caps, Collider with invited machines, Nexus design reproduced. Gate 1, isolation verified by an independent reviewer. Next: Nexus in isolated testing, control gaps closed, RILCOIN contract audit, admin keys to multisig, first pilot customers. Gate 2, control categories closed and owner approval. Later: Nexus on live products, receipts on more networks, outside agent developers, Collider public sign-up."><figcaption>Phases are not dated; a gate opens when it is met.</figcaption></figure>
+<p>The roadmap advances by gates, not dates. Nexus moves into testing only after an independent reviewer verifies the test environment is isolated, and it connects to live products only after the remaining control gaps are closed and the owner approves.</p>
+
+<h2>9. How to verify</h2>
+<ol>
+<li>See the receipts behind real agent runs in the <a href="https://rilbot.ripitlabs.com/proof">RILBOT Proof Gallery</a>.</li>
+<li>Fingerprint a file of your own on <a href="https://rildocs.ripitlabs.com">RILDocs</a> and verify it, with no account.</li>
+<li>Follow a live proof to the blockchain on <a href="https://riloracle.ripitlabs.com/oracle/rwa">RILoracle</a>.</li>
+<li>See every product at <a href="https://ripitlabs.com">ripitlabs.com</a>.</li>
+</ol>
+
+<h2>10. A note on tokens</h2>
+<p class="note">Rip It Labs has deployed two tokens with the ticker RIL. RILCOIN on Base is a spend-only credit for RILBOT, described in the RILCOIN Whitepaper. RIL on XDC is reserved: no use has been defined and none of its supply has been distributed. This paper is not an offer of any token, and nothing in it suggests that any token gains value from the products described here.</p>
+</main>
+<footer><a href="/">Rip It Labs</a> &middot; <a href="/supercomputer-from-your-computers.html">Collider guide</a> &middot; <a href="/wiki.html">Wiki</a> &middot; <a href="/tim-cavin.html">Tim Cavin</a><br>Published December 19, 2026 by Rip It Labs.</footer>
+</body>
+</html>
