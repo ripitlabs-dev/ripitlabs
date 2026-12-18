@@ -14,6 +14,8 @@ const MIME = {
   '.svg':  'image/svg+xml',
   '.ico':  'image/x-icon',
   '.webp': 'image/webp',
+  '.mp4':  'video/mp4',
+  '.webm': 'video/webm',
   '.txt':  'text/plain',
   '.xml':  'application/xml; charset=utf-8',
   '.pdf':  'application/pdf',

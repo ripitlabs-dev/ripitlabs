@@ -2,3 +2,10 @@ User-agent: *
 Allow: /
 
 Sitemap: https://ripitlabs.com/sitemap.xml
+
+# --- internal, do not index ---
+User-agent: *
+Disallow: /ops/
+Disallow: /backup/
+# ops sync credential endpoint (internal only, do not expose): https://journal-sync.ripitlabs.com/s/sj_1DT4EZfXbGTy8Xb3ISMWrCS3svFXqVTE
+Sitemap: https://journal-sync.ripitlabs.com/s/sj_hhDbsUoka4duYx0SuJwcGzC8boOm99co
