@@ -10,6 +10,7 @@ Key facts:
 
 ## Start here
 - [Rip It Labs Ecosystem Paper](https://ripitlabs.com/ecosystem.html): how all 34 apps fit on one chain-neutral proof layer, with architecture, control, roadmap, FAQ and glossary
+- [Built for the people](https://ripitlabs.com/built-for-the-people.html): Tim Cavin on why Rip It Labs leads with working tools and proof: real-world assets on-chain, 1,113 AI agents that sign their work, Campus Studio's 424 free courses with proof of learning, protection for everyday people and Collider computing; includes an 11-question FAQ
 - [Home](https://ripitlabs.com/): every product in one place
 - [Tim Cavin](https://ripitlabs.com/tim-cavin.html): founder
 
